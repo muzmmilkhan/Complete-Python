@@ -1,0 +1,2 @@
+Let's count the number of word in the file
+This is a new line let's see will it be count

@@ -1,0 +1,2 @@
+This is Source file 
+will copyed into destination file

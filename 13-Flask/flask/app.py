@@ -4,16 +4,16 @@ from flask import Flask
  which will be your WSGI (Web Server Gateway Interface) application.
 '''
 ###WSGI Application
-app=Flask(__name__)
+app = Flask(__name__)
 
 @app.route("/")
 def welcome():
-    return "Welcome to this best Flask course.This should be an amazing course"
+    return "Welcome to this best Flask Web course. This should be an amazing course"
 
 @app.route("/index")
 def index():
     return "Welcome to the index page"
 
 
-if __name__=="__main__":
+if __name__ == "__main__":
     app.run(debug=True)

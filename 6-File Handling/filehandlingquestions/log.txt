@@ -1,0 +1,4 @@
+This is the log file used for text append the content to the new line
+This is a new line appended for test
+This is a new line appended for test
+This is a new log entry.

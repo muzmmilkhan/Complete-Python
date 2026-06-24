@@ -17,10 +17,10 @@ def print_letter():
         print(f"Letter: {letter}")
 
 ##create 2 threads
-t1=threading.Thread(target=print_numbers)
-t2=threading.Thread(target=print_letter)
+t1 = threading.Thread(target=print_numbers)
+t2 = threading.Thread(target=print_letter)
 
-t=time.time()
+t = time.time()
 ## start the thread
 t1.start()
 t2.start()
@@ -29,5 +29,5 @@ t2.start()
 t1.join()
 t2.join()
 
-finished_time=time.time()-t
+finished_time = time.time() - t
 print(finished_time)

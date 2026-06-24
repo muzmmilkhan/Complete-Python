@@ -9,19 +9,19 @@
 {#...#} this is for comments
 '''
 
-from flask import Flask,render_template,request,redirect,url_for
+from flask import Flask, render_template, request, redirect, url_for
 '''
  It creates an instance of the Flask class, 
  which will be your WSGI (Web Server Gateway Interface) application.
 '''
 ###WSGI Application
-app=Flask(__name__)
+app = Flask(__name__)
 
 @app.route("/")
 def welcome():
     return "<html><H1>Welcome to the flask course</H1></html>"
 
-@app.route("/index",methods=['GET'])
+@app.route("/index", methods=['GET'])
 def index():
     return render_template('index.html')
 
@@ -29,40 +29,22 @@ def index():
 def about():
     return render_template('about.html')
 
-
-
-## Variable Rule
-@app.route('/success/<int:score>')
-def success(score):
-    res=""
-    if score>=50:
-        res="PASSED"
-    else:
-        res="FAILED"
-
-    return render_template('result.html',results=res)
-
 ## Variable Rule
 @app.route('/successres/<int:score>')
 def successres(score):
-    res=""
-    if score>=50:
-        res="PASSED"
+    res = ""
+    if score >= 50:
+        res = "PASSED"
     else:
-        res="FAILED"
+        res = "FAILED"
     
-    exp={'score':score,"res":res}
+    exp = {'score': score, "res": res}
 
     return render_template('result1.html',results=exp)
 
 ## if confition
 @app.route('/sucessif/<int:score>')
-def successif(score):
-
-    return render_template('result.html',results=score)
-
-@app.route('/fail/<int:score>')
-def fail(score):
+def successif(score):       
     return render_template('result.html',results=score)
 
 @app.route('/submit',methods=['POST','GET'])
@@ -78,10 +60,6 @@ def submit():
     else:
         return render_template('getresult.html')
     return redirect(url_for('successres',score=total_score))
-            
-        
-
-
 
 
 if __name__=="__main__":

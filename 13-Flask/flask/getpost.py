@@ -1,10 +1,10 @@
-from flask import Flask,render_template,request
+from flask import Flask, render_template, request
 '''
  It creates an instance of the Flask class, 
  which will be your WSGI (Web Server Gateway Interface) application.
 '''
 ###WSGI Application
-app=Flask(__name__)
+app = Flask(__name__)
 
 @app.route("/")
 def welcome():
@@ -18,20 +18,20 @@ def index():
 def about():
     return render_template('about.html')
 
-@app.route('/form',methods=['GET','POST'])
+@app.route('/form', methods=['GET', 'POST'])
 def form():
-    if request.method=='POST':
-        name=request.form['name']
+    if request.method == 'POST':
+        name = request.form['name']
         return f'Hello {name}!'
     return render_template('form.html')
 
-@app.route('/submit',methods=['GET','POST'])
+@app.route('/submit', methods=['GET', 'POST'])
 def submit():
-    if request.method=='POST':
-        name=request.form['name']
+    if request.method == 'POST':
+        name = request.form['name']
         return f'Hello {name}!'
     return render_template('form.html')
 
 
-if __name__=="__main__":
+if __name__ == "__main__":
     app.run(debug=True)

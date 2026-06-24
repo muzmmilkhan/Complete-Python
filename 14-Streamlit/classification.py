@@ -10,10 +10,10 @@ def load_data():
     df['species'] = iris.target
     return df, iris.target_names
 
-df,target_names=load_data()
+df, target_names = load_data()
 
-model=RandomForestClassifier()
-model.fit(df.iloc[:,:-1],df['species'])
+model = RandomForestClassifier()
+model.fit(df.iloc[:, :-1], df['species'])
 
 st.sidebar.title("Input Features")
 sepal_length = st.sidebar.slider("Sepal length", float(df['sepal length (cm)'].min()), float(df['sepal length (cm)'].max()))

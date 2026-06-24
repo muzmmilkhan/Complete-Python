@@ -19,9 +19,9 @@ def cube_numbers():
 if __name__=="__main__":
 
     ## create 2 processes
-    p1=multiprocessing.Process(target=square_numbers)
-    p2=multiprocessing.Process(target=cube_numbers)
-    t=time.time()
+    p1 = multiprocessing.Process(target=square_numbers)
+    p2 = multiprocessing.Process(target=cube_numbers)
+    t = time.time()
 
     ## start the process
     p1.start()
@@ -31,5 +31,5 @@ if __name__=="__main__":
     p1.join()
     p2.join()
 
-    finished_time=time.time()-t
+    finished_time = time.time() - t
     print(finished_time)

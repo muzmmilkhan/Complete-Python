@@ -1,0 +1,2 @@
+This is the stats file
+We will use it for count lines words chars
